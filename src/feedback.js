@@ -79,6 +79,9 @@ export function updateFeedbacks() {
 			break
 	}
 
+	// Shared with the presets, so a preset button shows the same labels and icons as a newly added feedback
+	this.statusDisplayDefaults = { labels: labelDefault, icons: iconDefault }
+
 	feedbacks['sample'] = {
 		type: 'advanced',
 		name: 'Channel Status Display',

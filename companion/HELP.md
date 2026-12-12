@@ -50,6 +50,10 @@ The "Channel Status Display" is a customizable feedback to provide a graphic sta
 
 #### Setup
 
+The quickest way is the **Channel Status** preset category: drag a "Channel N status" button onto a page. It comes with the feedback already set up.
+
+**Companion 5 and later:** if you add the feedback to a button by hand, also add two style overrides to it, or the button stays blank: the button's **Image** layer image set to **Image Buffers (Deprecated)**, and its **Text** layer text set to **Text**. Preset buttons, and buttons imported from Companion 4, have these already.
+
 To utilize the feedback, you will utilize the "Instance Feedback" section of a button, selecting the "+ Add feedback" option.
 
 ![Instance feedback section](images/doc-fb-block.png)
