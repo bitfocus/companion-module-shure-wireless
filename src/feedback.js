@@ -79,6 +79,9 @@ export function updateFeedbacks() {
 			break
 	}
 
+	// Shared with the presets, so a preset button shows the same labels and icons as a newly added feedback
+	this.statusDisplayDefaults = { labels: labelDefault, icons: iconDefault }
+
 	feedbacks['sample'] = {
 		type: 'advanced',
 		name: 'Channel Status Display',
@@ -106,9 +109,17 @@ export function updateFeedbacks() {
 			let channel = this.api.getChannel(parseInt(opt.channel))
 			let out = {
 				alignment: 'left:top',
-				imageBuffers: [{ buffer: this.api.getIcon(opt, event.image) }],
 				size: '7',
 				text: '',
+			}
+
+			// Companion 5 only draws the documented single `imageBuffer` result; the older `imageBuffers` array is ignored there.
+			// The icon is a raw ARGB pixel buffer the size of `event.image`, so say so explicitly.
+			const icon = this.api.getIcon(opt, event.image)
+			if (icon && event.image) {
+				out.imageBuffer = icon
+				out.imageBufferEncoding = { pixelFormat: 'ARGB' }
+				out.imageBufferPosition = { x: 0, y: 0, width: event.image.width, height: event.image.height }
 			}
 
 			let addLabelData = function (item, channel, out) {
